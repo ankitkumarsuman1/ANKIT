@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Letter For You</title>
+    <!-- Premium Cursive Font for the Letter -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fdf2f8; /* Soft Pastel Pink Background */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        /* Instruction Text */
+        .instruction {
+            margin-bottom: 40px;
+            color: #db2777;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Envelope Container */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        /* Back of the envelope */
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #fbcfe8;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(219, 39, 119, 0.2);
+            z-index: 1;
+        }
+
+        /* The Letter Inside */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 240px;
+            background: #ffffff;
+            border-radius: 8px;
+            z-index: 2;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            /* Animation properties */
+            transition: transform 0.8s ease 0.6s, z-index 0.1s 0.6s; 
+        }
+
+        .letter h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #be185d;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .letter p {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* Envelope Front Pocket */
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid #f9a8d4;
+            border-right: 160px solid #f9a8d4;
+            border-bottom: 110px solid #f472b6;
+            border-top: 110px solid transparent;
+            z-index: 3;
+            border-radius: 0 0 8px 8px;
+        }
+
+        /* Envelope Top Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 130px solid #ec4899;
+            z-index: 4;
+            transform-origin: top;
+            transition: transform 0.6s ease, z-index 0.1s 0.6s;
+        }
+
+        /* --- OPEN STATE CLASSES --- */
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1; /* Goes behind the letter when opened */
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateX(-50%) translateY(-140px); /* Slides up */
+            z-index: 5; /* Comes to the front */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: #ec4899;
+            font-size: 1.5rem;
+            bottom: -20px;
+            animation: floatUp 4s ease-in forwards;
+            opacity: 0;
+            z-index: 0;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="instruction" id="instruction-text">Tap the envelope to open 💌</div>
+
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+        <div class="envelope-back"></div>
+        
+        <div class="letter">
+            <h1>Happy Birthday!</h1>
+            <p>Dear Sister,<br>You are the best gift life has given me. May your day be as beautiful and special as your smile. Always keep shining! ✨</p>
+        </div>
+        
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+    </div>
+
+    <script>
+        let isOpened = false;
+
+        function openEnvelope() {
+            if(isOpened) return; // Prevent clicking multiple times
+            
+            const envelope = document.getElementById('envelope');
+            const instruction = document.getElementById('instruction-text');
+            
+            // Add the 'open' class to trigger CSS 3D transforms
+            envelope.classList.add('open');
+            instruction.innerText = "Enjoy your special day! 🎉";
+            isOpened = true;
+
+            // Trigger floating hearts after a small delay
+            setTimeout(createHearts, 800);
+        }
+
+        function createHearts() {
+            const colors = ['#ec4899', '#db2777', '#be185d', '#f43f5e'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤';
+                    heart.classList.add('heart');
+                    
+                    // Randomize position, size and color
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Remove heart from DOM after animation completes
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }, i * 150); // Stagger the hearts spawning
+            }
+        }
+    </script>
+</body>
+</html>

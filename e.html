@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Sister</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff4d6d,#ff758f,#ff9a9e);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    position:relative;
+}
+
+/* Floating Hearts */
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:rgba(255,255,255,0.8);
+    animation:float 8s linear infinite;
+    font-size:20px;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) scale(1.8);
+        opacity:0;
+    }
+}
+
+/* Main Card */
+.container{
+    width:90%;
+    max-width:420px;
+    background:rgba(255,255,255,0.12);
+    border:2px solid rgba(255,255,255,0.3);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    padding:35px 25px;
+    text-align:center;
+    box-shadow:0 10px 35px rgba(0,0,0,0.25);
+    z-index:1;
+    animation:popup 1s ease;
+}
+
+@keyframes popup{
+    from{
+        transform:scale(0.6);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+h1{
+    font-size:2.4rem;
+    margin-bottom:10px;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px white;
+    }
+    to{
+        text-shadow:0 0 25px #fff,0 0 40px #ffe5ec;
+    }
+}
+
+h2{
+    font-size:1.8rem;
+    margin-bottom:20px;
+    color:#fff8dc;
+}
+
+.message{
+    font-size:1rem;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.cake{
+    font-size:5rem;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+.btn{
+    padding:14px 28px;
+    border:none;
+    border-radius:50px;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    background:white;
+    color:#ff4d6d;
+    transition:0.3s;
+    box-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    background:#fff0f3;
+}
+
+.btn:active{
+    transform:scale(0.95);
+}
+
+.popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:white;
+    color:#ff4d6d;
+    padding:25px;
+    border-radius:20px;
+    width:85%;
+    max-width:320px;
+    text-align:center;
+    transition:0.4s;
+    z-index:5;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.popup.show{
+    transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h3{
+    margin-bottom:10px;
+    font-size:1.8rem;
+}
+
+.popup p{
+    color:#444;
+    line-height:1.6;
+}
+
+@media(max-width:500px){
+    h1{
+        font-size:2rem;
+    }
+
+    h2{
+        font-size:1.5rem;
+    }
+
+    .cake{
+        font-size:4rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+    <div class="cake">🎂</div>
+
+    <h1>Happy Birthday</h1>
+
+    <h2>Dear Sister 💖</h2>
+
+    <p class="message">
+        You are the best sister in the world 🌸<br>
+        May your life always be filled with happiness,
+        success, smiles, and love 💕
+    </p>
+
+    <button class="btn" onclick="showWish()">
+        Click For Surprise 🎁
+    </button>
+</div>
+
+<div class="popup" id="popup">
+    <h3>🎉 Surprise 🎉</h3>
+
+    <p>
+        Happy Birthday My Lovely Sister 💖<br><br>
+        May all your dreams come true ✨<br>
+        Stay happy always 😊
+    </p>
+</div>
+
+<audio id="music" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Floating Hearts
+const heartsContainer = document.getElementById("hearts");
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (Math.random()*25 + 15) + "px";
+    heart.style.animationDuration = (Math.random()*5 + 5) + "s";
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,300);
+
+// Popup Surprise
+function showWish(){
+    document.getElementById("popup").classList.toggle("show");
+}
+
+</script>
+
+</body>
+</html>
